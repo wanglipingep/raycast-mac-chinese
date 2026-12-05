@@ -7,6 +7,14 @@
 
 针对 **Raycast for macOS 2.15.1.0**（v2 架构）的简体中文汉化工具与词典，支持访达双击一键安装与无损还原。
 
+## 效果预览
+
+### 主搜索窗口
+![主搜索窗口汉化效果](assets/preview-main.png)
+
+### 设置界面
+![设置界面汉化效果](assets/preview-settings.png)
+
 ## 核心特性
 
 - **不修改任何 Mach-O 可执行文件**：完整保留官方代码签名、Hardened Runtime、Keychain 登录状态、Cloud Sync 与 macOS 辅助功能/录屏/自动化权限，无需重新签名或重新登录。

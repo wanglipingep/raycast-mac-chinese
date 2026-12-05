@@ -115,6 +115,10 @@
       if (t) return "筛选" + t + ell;
       return "筛选 " + target + ell;
     }],
+    [/^Ask\s+(.+)$/, function (_, target) {
+      var t = lookupExact(target);
+      return "询问 " + (t || target);
+    }],
     [/^Open in\s+(.+)$/, function (_, app) {
       var t = lookupExact(app);
       return "在 " + (t || app) + " 中打开";
