@@ -1,0 +1,6 @@
+backups/
+extracted/
+releases/
+__pycache__/
+*.pyc
+.DS_Store
