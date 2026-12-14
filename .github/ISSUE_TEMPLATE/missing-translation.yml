@@ -1,0 +1,28 @@
+name: 补充漏翻 / 第三方扩展汉化
+description: 反馈界面中未翻译的文案，或请求新增某个第三方扩展的简体中文翻译
+title: "[译文补充] "
+labels: ["translation"]
+body:
+  - type: input
+    id: raycast_version
+    attributes:
+      label: Raycast 版本号
+      placeholder: 例如 2.15.1.0
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 出现位置 / 扩展名称
+      placeholder: 例如：设置 > AI / 第三方扩展 Linear
+    validations:
+      required: true
+  - type: textarea
+    id: strings
+    attributes:
+      label: 英文原文与建议译文（可贴截图）
+      placeholder: |
+        - 英文原文：...
+        - 建议译文：...（可选）
+    validations:
+      required: true

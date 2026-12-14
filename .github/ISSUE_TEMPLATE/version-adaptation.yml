@@ -1,0 +1,19 @@
+name: 新版本适配反馈
+description: Raycast 官方发布了新版本，反馈兼容性或请求适配
+title: "[版本适配] Raycast "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: raycast_version
+    attributes:
+      label: Raycast 新版本号
+      placeholder: 例如 2.16.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 当前表现或日志输出
+      placeholder: 例如：前端界面正常，但后端双语搜索提示 0 hooks matched
+    validations:
+      required: true
