@@ -1,4 +1,4 @@
-/* Raycast macOS 2.15.1.0 Simplified Chinese Runtime Localization Engine */
+/* Raycast macOS 2.16.2.0 Simplified Chinese Runtime Localization Engine */
 (function () {
   "use strict";
 
@@ -417,7 +417,7 @@
   }
 
   window.__RAYCAST_ZH_CN__ = {
-    version: "2.15.1.0-zh-CN",
+    version: "2.16.2.0-zh-CN",
     dictSize: exactMap.size,
     translate: translatePreservingSpace,
     stats: stats,

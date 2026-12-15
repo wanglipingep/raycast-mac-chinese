@@ -121,12 +121,16 @@ def cmd_build(_args) -> int:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     merged: dict[str, str] = {}
 
-    chunk_files = sorted(TRANSLATIONS_DIR.glob("chunk_*.json"))
-    if not chunk_files:
+    # Merge base chunks + version delta files + overrides (in deterministic precedence order)
+    source_files = (
+        sorted(TRANSLATIONS_DIR.glob("chunk_*.json"))
+        + sorted(TRANSLATIONS_DIR.glob("v*.json"))
+    )
+    if not source_files:
         print("Error: no translations/chunk_*.json files found.", file=sys.stderr)
         return 1
 
-    for cf in chunk_files:
+    for cf in source_files:
         data = json.loads(cf.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             print(f"Error: {cf} is not a JSON object.", file=sys.stderr)
@@ -178,42 +182,58 @@ def cmd_build(_args) -> int:
 
 
 def patch_backend_js(original_code: str) -> tuple[str, int]:
-    """Safely hook z(), Ap(), gp(), fyt(), t2() in backend/index.mjs."""
+    """Safely hook static command, extension, action, and menu-bar builders in backend/index.mjs.
+
+    Uses structural regex matching so minified identifier renames across Raycast 2.x builds
+    continue to match cleanly.
+    """
     if BACKEND_MARKER in original_code:
         return original_code, 0
 
-    hooks = [
+    regex_hooks = [
+        # 1. Static command builder: function z(e){return{actions(t){return{kind:`static`,...e,actions:t}}}}
         (
-            "function z(e){return{actions(t){return{kind:`static`,...e,actions:t}}}}",
-            "function z(e){e=__zhPatchObj(e,!0);return{actions(t){return{kind:`static`,...e,actions:t}}}}",
+            "static_cmd_builder",
+            re.compile(
+                r"(function [A-Za-z0-9_$]+\(e\)\{)(return\{actions\(t\)\{return\{kind:`static`,\.\.\.e,actions:t\}\}\}\})"
+            ),
+            r"\1e=__zhPatchObj(e,!0);\2",
         ),
+        # 2. Built-in extension builder: function Dm(e){let t=e.key,n=Mvt(t),r={},i={};for(let n of Object.keys(e.commands))
         (
-            "function Ap(e){let t=e.key,",
-            "function Ap(e){e=__zhPatchObj(e,!1);let t=e.key,",
+            "ext_builder",
+            re.compile(
+                r"(function [A-Za-z0-9_$]+\(e\)\{)(let t=e\.key,[A-Za-z0-9_$]+=[A-Za-z0-9_$]+\(t\),r=\{\},i=\{\};for\(let [A-Za-z0-9_$]+ of Object\.keys\(e\.commands\)\))"
+            ),
+            r"\1e=__zhPatchObj(e,!1);\2",
         ),
+        # 3 & 4. Action clone + Open Command action builder
         (
-            "function gp(e){return{...e}}",
-            "function gp(e){return{...__zhPatchObj(e,!1)}}",
+            "action_builders",
+            re.compile(
+                r"(function [A-Za-z0-9_$]+\(e\)\{)return\{\.\.\.e\}(\}function [A-Za-z0-9_$]+\(e\)\{return\s*)(\{name:[A-Za-z0-9_$]+,title:`Open Command`,icon:`app-window-list`,shortcut:[A-Za-z0-9_$]+\.primary,\.\.\.e\})(\})"
+            ),
+            r"\1return{...__zhPatchObj(e,!1)}\2 __zhPatchObj(\3,!1)\4",
         ),
+        # 5. Menu Bar Extra tray builder
         (
-            "function fyt(e){return{name:byt,title:`Open Command`,icon:`app-window-list`,shortcut:Mf.primary,...e}}",
-            "function fyt(e){return __zhPatchObj({name:byt,title:`Open Command`,icon:`app-window-list`,shortcut:Mf.primary,...e},!1)}",
-        ),
-        (
-            "function t2(e){return{actions:{sections:[{id:`feature`,items:e.map(({id:e,title:t,icon:n,style:r,shortcut:i})=>({id:e,title:t,",
-            "function t2(e){return{actions:{sections:[{id:`feature`,items:e.map(({id:e,title:t,icon:n,style:r,shortcut:i})=>({id:e,title:__zhT(t),",
+            "tray_builder",
+            re.compile(
+                r"(function [A-Za-z0-9_$]+\(e\)\{return\{actions:\{sections:\[\{id:`feature`,items:e\.map\(\(\{id:e,title:t,icon:n,style:r,shortcut:i\}\)=>\(\{id:e,title:)t(,)"
+            ),
+            r"\1__zhT(t)\2",
         ),
     ]
 
     code = original_code
     applied = 0
-    for target, replacement in hooks:
-        cnt = code.count(target)
-        if cnt == 1:
-            code = code.replace(target, replacement, 1)
-            applied += 1
+    for name, pattern, replacement in regex_hooks:
+        matches = list(pattern.finditer(code))
+        if len(matches) == 1:
+            code = pattern.sub(replacement, code, count=1)
+            applied += 2 if name == "action_builders" else 1
         else:
-            print(f"Warning: backend hook target matched {cnt} times (expected 1): {target[:50]}...")
+            print(f"Warning: backend hook {name} matched {len(matches)} times (expected 1).")
 
     if applied > 0:
         code = BACKEND_HEADER + code
