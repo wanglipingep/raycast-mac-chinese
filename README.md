@@ -11,9 +11,9 @@
 [![GitHub Release](https://img.shields.io/github/v/release/wanglipingep/raycast-mac-chinese?style=flat-square&color=FF6363&label=最新版本)](https://github.com/wanglipingep/raycast-mac-chinese/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/wanglipingep/raycast-mac-chinese/total?style=flat-square&color=1faf5a&label=总下载量)](https://github.com/wanglipingep/raycast-mac-chinese/releases)
 [![Stars](https://img.shields.io/github/stars/wanglipingep/raycast-mac-chinese?style=flat-square&color=f59e0b&label=Stars)](https://github.com/wanglipingep/raycast-mac-chinese/stargazers)
-![Raycast Version](https://img.shields.io/badge/适配_Raycast-v2.16.2.0-FF6363?style=flat-square)
+![Raycast Version](https://img.shields.io/badge/适配_Raycast-v2.18.1.0-FF6363?style=flat-square)
 ![Platform](https://img.shields.io/badge/macOS-Apple_Silicon_%2F_Intel-0071e3?style=flat-square)
-![Translations](https://img.shields.io/badge/简体中文词条-6860%2B-16a34a?style=flat-square)
+![Translations](https://img.shields.io/badge/简体中文词条-7245%2B-16a34a?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)
 
 [🌐 在线互动预览](https://wanglp.cn:8081/raycast-chinese/) · [📦 下载最新补丁](https://github.com/wanglipingep/raycast-mac-chinese/releases/latest) · [⚡ 一键安装](#-快速安装) · [❓ 常见问题](#-常见问题-faq) · [📝 更新日志](CHANGELOG.md)
@@ -53,8 +53,8 @@
 
 1. **不改二进制，保留全部系统信任**
    仅作用于前端界面资源与后端索引词条，不触碰任何 Mach-O 可执行文件，官方代码签名、Hardened Runtime、账号云同步与辅助功能权限都不会失效。
-2. **6,860 条词条 + 动态模板翻译**
-   覆盖主搜索、小组件（Widgets）、设置全部子页、AI 聊天、Raycast 笔记、主题工坊、欢迎页与内置扩展，同时支持数量统计（如 `Results (12)` → `结果 (12)`）、相对时间（`5 minutes ago` → `5 分钟前`）、桌面/显示器编号与动态占位符的上下文模板翻译。
+2. **7,245 条词条 + 动态模板翻译**
+   覆盖主搜索、小组件（Widgets）、Wrapped 年度总结、设置全部子页、AI 聊天与预设、Raycast 笔记、主题工坊、欢迎页与内置扩展，同时支持数量统计（如 `Results (12)` → `结果 (12)`）、相对时间（`5 minutes ago` → `5 分钟前`）、桌面/显示器编号与动态占位符的上下文模板翻译。
 3. **中英文双语搜索，兼顾老用户习惯**
    在 `backend/index.mjs` 通过最小化构造器 Hook 翻译命令标题的同时，自动把原英文标题写入 `keywords`——原有英文缩写习惯完全保留，想直接搜中文也精准命中：
 
@@ -74,7 +74,7 @@
 
 ## 覆盖范围
 
-- **全部 9 个内置窗口**：主搜索窗口、设置窗口（通用 / 启动器 / 扩展 / AI / 模型 / 智能体 / 自动化 / 编程 / 云同步 / 组织 / 小组件 / 窗口管理 / 文件搜索 / 高级 / 关于）、AI 聊天窗口、Raycast 笔记窗口、主题工坊、欢迎引导、Pro 引导、反馈窗口。
+- **全部 10 个内置窗口**：主搜索窗口、设置窗口（通用 / 启动器 / 扩展 / AI / 模型 / 智能体 / 自动化 / 编程 / 云同步 / 组织 / 小组件 / 窗口管理 / 文件搜索 / 高级 / 关于）、AI 聊天窗口、Raycast 笔记窗口、主题工坊、Wrapped 年度总结窗口、欢迎引导、Pro 引导、反馈窗口。
 - **40+ 内置扩展与 240+ 内置命令**：剪贴板历史、窗口管理、文件搜索、计算器、日历、联系人、表情与符号、词典、翻译、语音听写、文本片段、快速链接、截屏、Raycast 专注、脚本命令、系统操作、快捷指令、扩展商店、开发者工具、MCP 等。
 - **常见第三方扩展补充**：已额外内置 **Google Chrome（谷歌浏览器）**、**Google Translate（谷歌翻译）**、**Kill Process（结束进程）** 及其全部子命令与设置项译文（持续扩充，欢迎提 Issue/PR）。
 
@@ -84,8 +84,9 @@
 
 | 汉化包版本 | 适配 Raycast 版本 | 说明 |
 | :--- | :--- | :--- |
-| **`v2.16.2.0`** | `Raycast 2.16.2.0` | **最新版**：新增交互式小组件（Widgets）、浏览器配对别名、今日笔记、扩展分类更新与跨版本正则 Hook |
-| `v2.15.1.0` | `Raycast 2.15.1.0` | 完整适配（前端运行时汉化 + 后端双语搜索 Hook） |
+| **`v2.18.1.0`** | `Raycast 2.18.1.0` | **最新版**：新增 Raycast Wrapped 2026、Raycast Agents、AI 预设、MCP 导入、Fn 听写等 385 条译文，支持全部 10 个窗口 |
+| `v2.16.2.0` | `Raycast 2.16.2.0` | 新增交互式小组件（Widgets）、浏览器配对别名、今日笔记、扩展分类更新与跨版本正则 Hook |
+| `v2.15.1.0` | `Raycast 2.15.1.0` | 初始版本（前端运行时汉化 + 后端双语搜索 Hook） |
 
 > 其他 Raycast 2.x 临近版本通常可直接兼容前端汉化；安装脚本内置 Node 语法校验，若新版本后端结构变化会自动安全降级为仅前端汉化模式，不会导致 Raycast 无法启动。
 
@@ -95,7 +96,7 @@
 
 ### 方式一：下载 Release 压缩包，双击一键安装（推荐新手）
 
-1. **下载解压**：前往 [GitHub Releases 页面](https://github.com/wanglipingep/raycast-mac-chinese/releases/latest) 下载 `raycast-mac-chinese-v2.16.2.0.zip` 并解压。
+1. **下载解压**：前往 [GitHub Releases 页面](https://github.com/wanglipingep/raycast-mac-chinese/releases/latest) 下载 `raycast-mac-chinese-v2.18.1.0.zip` 并解压。
 2. **双击安装**：在访达（Finder）中打开解压后的文件夹，双击 **`一键安装汉化.command`**，脚本会自动完成备份原版、应用汉化、校验并重启 Raycast。
 3. **无损还原 / 升级前准备**：如需恢复英文原版，或准备升级 Raycast 官方新版本前，双击 **`一键还原英文.command`** 即可恢复原版，升级后再重新双击安装。
 
@@ -136,7 +137,7 @@ curl -fsSL https://raw.githubusercontent.com/wanglipingep/raycast-mac-chinese/ma
 <details>
 <summary><b>1. Raycast 官方支持中文吗？Raycast 怎么设置中文界面？</b></summary>
 
-截至 Raycast 2.16.2.0，Raycast 官方仍未提供内置中文语言选项。本项目通过非侵入式前端运行时翻译 + 后端双语搜索索引 Hook，为 Raycast for macOS 提供接近全界面的简体中文体验。
+截至 Raycast 2.18.1.0，Raycast 官方仍未提供内置中文语言选项。本项目通过非侵入式前端运行时翻译 + 后端双语搜索索引 Hook，为 Raycast for macOS 提供接近全界面的简体中文体验。
 </details>
 
 <details>
@@ -175,7 +176,7 @@ Raycast 官方更新会覆盖应用包内的资源文件。建议在更新前先
 
 ```text
 raycast-mac-chinese/
-├── VERSION                         # 当前适配版本号（2.16.2.0）
+├── VERSION                         # 当前适配版本号（2.18.1.0）
 ├── CHANGELOG.md                    # 更新日志
 ├── LICENSE                         # MIT 开源协议
 ├── 一键安装汉化.command             # 访达双击一键安装汉化并重启 Raycast
@@ -202,10 +203,10 @@ raycast-mac-chinese/
 
 ## English Overview
 
-**Raycast macOS Simplified Chinese (zh-CN) Localization Patch** for **Raycast v2.16.2.0** (v2 architecture):
+**Raycast macOS Simplified Chinese (zh-CN) Localization Patch** for **Raycast v2.18.1.0** (v2 architecture):
 
 - **Non-invasive & Code-Signature Safe**: Never modifies Mach-O binaries — preserves Apple Developer ID signature, Hardened Runtime, Keychain login, Raycast Pro / Cloud Sync, and macOS TCC permissions.
-- **6,860+ Translations & Dynamic Templates**: Covers Root Search, Interactive Widgets, all Settings views, AI Chat, Raycast Notes, Theme Studio, 40+ built-in extensions, 240+ commands, and popular third-party extensions.
+- **7,245+ Translations & Dynamic Templates**: Covers Root Search, Interactive Widgets, Wrapped 2026, Raycast Agents, AI Presets, MCP Import, all Settings views, AI Chat, Raycast Notes, Theme Studio, 40+ built-in extensions, 240+ commands, and popular third-party extensions.
 - **Bilingual Search**: Search commands in either English (`clipboard`, `kill`, `left half`) or Chinese (`剪贴板`, `结束进程`, `左半屏`).
 - **One-Click Install & Restore**: Download the latest release zip and double-click `一键安装汉化.command`, or run:
   ```bash
